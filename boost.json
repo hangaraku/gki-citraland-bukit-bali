@@ -1,10 +1,11 @@
 {
     "agents": [
-        "cursor"
+        "copilot"
     ],
     "editors": [
-        "cursor",
         "vscode"
     ],
-    "guidelines": []
+    "guidelines": [
+        "filament/filament"
+    ]
 }

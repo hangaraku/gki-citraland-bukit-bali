@@ -4,6 +4,8 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Congregation extends Model
 {
@@ -67,5 +69,31 @@ class Congregation extends Model
     public function deceasedPlace(): BelongsTo
     {
         return $this->belongsTo(City::class, 'deceased_place_id');
+    }
+
+    /**
+     * Get the positions for this congregation member.
+     */
+    public function positions(): BelongsToMany
+    {
+        return $this->belongsToMany(Position::class, 'church_officials')
+            ->withPivot(['is_active', 'start_date', 'end_date'])
+            ->withTimestamps();
+    }
+
+    /**
+     * Get the church official records for this congregation member.
+     */
+    public function churchOfficials(): HasMany
+    {
+        return $this->hasMany(ChurchOfficial::class);
+    }
+
+    /**
+     * Get the commission board memberships for this congregation member.
+     */
+    public function commissionBoardMemberships(): HasMany
+    {
+        return $this->hasMany(CommissionBoardMember::class);
     }
 }
