@@ -38,37 +38,50 @@ class AtRiskCongregationWidget extends BaseWidget
                     ->whereNotIn('id', $congregationsWithAttendance)
                     ->where(function (Builder $query) {
                         $query->whereNotNull('id_card_name')
-                            ->orWhereNotNull('birth_certificate_name');
+                            ->orWhereNotNull('birth_certificate_name')
+                            ->orWhereNotNull('name');
                     })
                     ->with(['sector'])
             )
             ->columns([
-                TextColumn::make('name')
+                TextColumn::make('display_name')
                     ->label('Nama')
-                    ->searchable()
+                    ->searchable(['name', 'id_card_name', 'birth_certificate_name'])
                     ->sortable()
-                    ->description(fn (Congregation $record): ?string => $record->id_card_name),
+                    ->state(fn (Congregation $record): string => $record->name ?? $record->id_card_name ?? $record->birth_certificate_name ?? '-'),
                 TextColumn::make('sector.name')
                     ->label('Sektor')
                     ->sortable()
                     ->badge()
-                    ->color('gray'),
-                TextColumn::make('phone')
+                    ->color('gray')
+                    ->default('-'),
+                TextColumn::make('display_phone')
                     ->label('Telepon')
+                    ->state(fn (Congregation $record): string => $record->phone ?? $record->phone_number ?? $record->telephone_number ?? '-')
                     ->copyable()
                     ->icon('heroicon-o-phone'),
-                TextColumn::make('address')
-                    ->label('Alamat')
-                    ->limit(30)
-                    ->tooltip(fn (Congregation $record): ?string => $record->address),
             ])
             ->actions([
-                Action::make('edit')
-                    ->label('Lihat')
-                    ->icon('heroicon-o-eye')
-                    ->url(fn (Congregation $record): string => route('filament.admin.resources.congregations.edit', $record)),
+                Action::make('whatsapp')
+                    ->label('WhatsApp')
+                    ->icon('heroicon-o-chat-bubble-left-ellipsis')
+                    ->color('success')
+                    ->url(function (Congregation $record): ?string {
+                        $phone = $record->phone ?? $record->phone_number ?? $record->telephone_number;
+                        if (! $phone) {
+                            return null;
+                        }
+                        $cleanPhone = preg_replace('/[^0-9]/', '', $phone);
+                        if (str_starts_with($cleanPhone, '0')) {
+                            $cleanPhone = '62'.substr($cleanPhone, 1);
+                        }
+
+                        return 'https://wa.me/'.$cleanPhone;
+                    })
+                    ->openUrlInNewTab()
+                    ->visible(fn (Congregation $record): bool => (bool) ($record->phone ?? $record->phone_number ?? $record->telephone_number)),
             ])
-            ->defaultSort('name')
+            ->defaultSort('display_name')
             ->paginated([5, 10, 25])
             ->defaultPaginationPageOption(5);
     }
