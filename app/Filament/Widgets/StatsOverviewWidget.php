@@ -32,19 +32,19 @@ class StatsOverviewWidget extends BaseStatsOverviewWidget
             Stat::make('Total Jemaat', $totalCongregation)
                 ->description('Seluruh data jemaat terdaftar')
                 ->icon('heroicon-o-users')
-                ->color('primary'),
+                ->color('gray'),
             Stat::make('Jemaat Aktif', $activeCongregation)
                 ->description('Status keanggotaan aktif')
                 ->icon('heroicon-o-user-group')
-                ->color('success'),
+                ->color('gray'),
             Stat::make('Total Sektor', $totalSectors)
                 ->description('Jumlah sektor wilayah')
                 ->icon('heroicon-o-map')
-                ->color('info'),
+                ->color('gray'),
             Stat::make('Kehadiran Minggu Lalu', $lastWeekAttendance)
                 ->description($lastWeekStart->translatedFormat('d M').' - '.$lastWeekEnd->translatedFormat('d M Y'))
                 ->icon('heroicon-o-calendar')
-                ->color('warning'),
+                ->color('gray'),
         ];
     }
 }

@@ -63,10 +63,10 @@ class AtRiskCongregationWidget extends BaseWidget
                     ->tooltip(fn (Congregation $record): ?string => $record->address),
             ])
             ->actions([
-                Action::make('view')
+                Action::make('edit')
                     ->label('Lihat')
                     ->icon('heroicon-o-eye')
-                    ->url(fn (Congregation $record): string => route('filament.admin.resources.congregations.view', $record)),
+                    ->url(fn (Congregation $record): string => route('filament.admin.resources.congregations.edit', $record)),
             ])
             ->defaultSort('name')
             ->paginated([5, 10, 25])
