@@ -81,7 +81,7 @@ class AtRiskCongregationWidget extends BaseWidget
                     ->openUrlInNewTab()
                     ->visible(fn (Congregation $record): bool => (bool) ($record->phone ?? $record->phone_number ?? $record->telephone_number)),
             ])
-            ->defaultSort('display_name')
+            ->defaultSort('name')
             ->paginated([5, 10, 25])
             ->defaultPaginationPageOption(5);
     }
