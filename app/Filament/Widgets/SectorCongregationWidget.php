@@ -27,17 +27,19 @@ class SectorCongregationWidget extends ChartWidget
                     'label' => 'Jumlah Jemaat',
                     'data' => $sectors->pluck('congregations_count')->toArray(),
                     'backgroundColor' => [
-                        '#94a3b8',
-                        '#a1a1aa',
-                        '#9ca3af',
-                        '#a3a3a3',
-                        '#a8a29e',
-                        '#a1a1aa',
-                        '#94a3b8',
-                        '#9ca3af',
-                        '#a3a3a3',
-                        '#a8a29e',
+                        '#7c9885', // sage green
+                        '#9b8e7d', // taupe
+                        '#8b9eb0', // dusty blue
+                        '#a08d8e', // dusty rose
+                        '#8c9a84', // moss green
+                        '#9e8f8f', // mauve
+                        '#7e94a3', // steel blue
+                        '#9a8b78', // warm gray
+                        '#859a8c', // seafoam
+                        '#a3937d', // sand
                     ],
+                    'borderWidth' => 0,
+                    'borderRadius' => 4,
                 ],
             ],
             'labels' => $sectors->pluck('name')->toArray(),
